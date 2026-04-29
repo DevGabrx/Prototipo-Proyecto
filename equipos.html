@@ -1,0 +1,472 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Lexend:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#ffb3b2",
+                        "surface-container-lowest": "#050f19",
+                        "tertiary-fixed": "#79ff5b",
+                        "on-primary-container": "#5b000f",
+                        "surface-dim": "#0a141e",
+                        "on-tertiary-container": "#043200",
+                        "surface-container-high": "#212b35",
+                        "surface-container": "#17202b",
+                        "on-secondary-fixed": "#002021",
+                        "primary": "#ffb3b2",
+                        "outline": "#ab8887",
+                        "on-tertiary-fixed": "#022100",
+                        "on-primary": "#680013",
+                        "secondary-fixed-dim": "#00dce5",
+                        "surface-bright": "#303a45",
+                        "on-secondary": "#003739",
+                        "on-surface": "#d9e3f2",
+                        "on-secondary-fixed-variant": "#004f53",
+                        "on-secondary-container": "#006c71",
+                        "primary-fixed-dim": "#ffb3b2",
+                        "on-surface-variant": "#e4bdbc",
+                        "surface-variant": "#2c3641",
+                        "secondary": "#e6feff",
+                        "secondary-container": "#00f4fe",
+                        "on-primary-fixed": "#410008",
+                        "inverse-surface": "#d9e3f2",
+                        "background": "#0a141e",
+                        "on-background": "#d9e3f2",
+                        "surface-container-highest": "#2c3641",
+                        "on-error": "#690005",
+                        "tertiary-container": "#1da800",
+                        "inverse-on-surface": "#27313c",
+                        "on-primary-fixed-variant": "#92001f",
+                        "on-tertiary-fixed-variant": "#095300",
+                        "on-tertiary": "#053900",
+                        "surface": "#0a141e",
+                        "primary-container": "#ff525d",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#121c27",
+                        "secondary-fixed": "#63f7ff",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#2ae500",
+                        "inverse-primary": "#bd0c2d",
+                        "primary-fixed": "#ffdad9",
+                        "outline-variant": "#5b403f",
+                        "tertiary": "#2ae500",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-margin": "24px",
+                        "gutter": "16px",
+                        "card-padding": "20px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "stats-number": ["Space Grotesk"],
+                        "h3-title": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"],
+                        "h1-display": ["Space Grotesk"],
+                        "body-data": ["Lexend"],
+                        "h2-headline": ["Space Grotesk"],
+                        "body-main": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "stats-number": ["32px", {"lineHeight": "1.0", "letterSpacing": "0em", "fontWeight": "700"}],
+                        "h3-title": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "h1-display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "h2-headline": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .inner-glow-sm {
+            box-shadow: inset 0 0 15px rgba(255, 82, 93, 0.1);
+        }
+        .tactical-border {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-main selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Desktop Shell) -->
+<aside class="h-screen w-64 border-r border-zinc-800 fixed left-0 top-0 bg-zinc-950/90 flex flex-col h-full py-6 z-[60]">
+<div class="px-6 mb-10">
+<h1 class="text-2xl font-black text-red-500 italic tracking-widest font-['Space_Grotesk'] uppercase" style="">
+                UNIV STRIKE
+            </h1>
+<p class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-500 text-[10px]" style="">ELITE DIVISION</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="text-zinc-500 hover:text-white px-4 py-3 flex items-center gap-3 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold hover:bg-zinc-900 hover:text-red-400" href="#" style="">
+<span class="material-symbols-outlined" data-icon="dashboard" style="">dashboard</span>
+<span class="" style="">DASHBOARD</span>
+</a>
+<a class="text-white bg-red-600 border-l-4 border-white px-4 py-3 flex items-center gap-3 transition-all font-['Space_Grotesk'] tracking-tighter uppercase font-bold" href="#" style="">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: &quot;FILL&quot; 1;">groups</span>
+<span class="" style="">MY TEAM</span>
+</a>
+<a class="text-zinc-500 hover:text-white px-4 py-3 flex items-center gap-3 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold hover:bg-zinc-900 hover:text-red-400" href="#" style="">
+<span class="material-symbols-outlined" data-icon="sports_esports" style="">sports_esports</span>
+<span class="" style="">MATCHES</span>
+</a>
+<a class="text-zinc-500 hover:text-white px-4 py-3 flex items-center gap-3 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold hover:bg-zinc-900 hover:text-red-400" href="#" style="">
+<span class="material-symbols-outlined" data-icon="person_search" style="">person_search</span>
+<span class="" style="">RECRUITMENT</span>
+</a>
+<a class="text-zinc-500 hover:text-white px-4 py-3 flex items-center gap-3 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold hover:bg-zinc-900 hover:text-red-400" href="#" style="">
+<span class="material-symbols-outlined" data-icon="settings" style="">settings</span>
+<span class="" style="">SETTINGS</span>
+</a>
+</nav>
+<div class="px-6 py-4 mt-auto">
+<button class="w-full bg-red-600 text-white font-['Space_Grotesk'] font-bold py-3 tracking-widest text-xs uppercase hover:bg-white hover:text-red-600 transition-all border border-red-600" style="">
+                CREATE SCRIM
+            </button>
+</div>
+<div class="border-t border-zinc-800 pt-4 flex flex-col gap-1">
+<a class="text-zinc-500 hover:text-white px-4 py-3 flex items-center gap-3 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold" href="#" style="">
+<span class="material-symbols-outlined" data-icon="help" style="">help</span>
+<span class="" style="">SUPPORT</span>
+</a>
+<a class="text-zinc-500 hover:text-white px-4 py-3 flex items-center gap-3 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase font-bold" href="#" style="">
+<span class="material-symbols-outlined" data-icon="logout" style="">logout</span>
+<span class="" style="">LOGOUT</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar (Desktop Shell) -->
+<header class="flex items-center justify-between px-8 w-[calc(100%-16rem)] ml-64 fixed top-0 z-50 h-16 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800 inner-glow-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-white font-['Space_Grotesk']" style="">TEAM PROFILE // ARCHIVE</span>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="font-['Space_Grotesk'] text-sm tracking-widest font-bold text-zinc-400 hover:text-white transition-colors" href="#" style="">TOURNAMENTS</a>
+<a class="font-['Space_Grotesk'] text-sm tracking-widest font-bold text-red-500 border-b-2 border-red-500 pb-1" href="#" style="">TEAMS</a>
+<a class="font-['Space_Grotesk'] text-sm tracking-widest font-bold text-zinc-400 hover:text-white transition-colors" href="#" style="">RANKINGS</a>
+<a class="font-['Space_Grotesk'] text-sm tracking-widest font-bold text-zinc-400 hover:text-white transition-colors flex items-center gap-2" href="#" style="">
+<span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                    LIVE
+                </a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<input class="bg-zinc-900 border-b-2 border-zinc-700 focus:border-red-500 transition-all px-4 py-1 text-xs font-['Space_Grotesk'] text-white focus:outline-none w-48 focus:w-64" placeholder="SEARCH ARCHIVE..." type="text">
+<span class="material-symbols-outlined absolute right-2 top-1 text-zinc-500 text-sm" data-icon="search" style="">search</span>
+</div>
+<div class="flex items-center gap-4 border-l border-zinc-800 pl-6">
+<span class="material-symbols-outlined text-zinc-400 cursor-pointer hover:text-red-500 transition-colors" data-icon="notifications" style="">notifications</span>
+<span class="material-symbols-outlined text-zinc-400 cursor-pointer hover:text-red-500 transition-colors" data-icon="terminal" style="">terminal</span>
+<button class="bg-red-500 text-on-primary-container px-4 py-1 font-['Space_Grotesk'] font-extrabold text-xs tracking-widest active:scale-95 duration-75" style="">
+                    GO PRO
+                </button>
+<div class="w-8 h-8 rounded bg-zinc-800 border border-zinc-700 overflow-hidden">
+<img alt="User Rank Icon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3EQthtES6e8VV-QESvvTNS-xJ7wZShfg5JfRL-EAmwhBcYrIq-MptLq2QAQnbyn3ZdPOBpk6u64I5fuTkyD4pRCe_XBcmZAhDlHy3J-_27ry0kqZP9x_T9tsCS-SAW8ORICCzO92eiGL0ps2mCoczDwg7s1HvSnOlVu7GENrHPZw_Xe4eX4WAbvlMTJ5UvoLMRFUU10pTkgZF_m4_MroXDushzkWH3Ta6iqsu0oXOzPAD1gscWK5F0gTIiyRfcrtRKD8vCw-wbZQ" style="">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 min-h-screen relative overflow-hidden">
+<!-- Decoration Background -->
+<div class="absolute inset-0 scanline pointer-events-none opacity-10"></div>
+<div class="max-w-[1400px] mx-auto p-section-gap">
+<!-- Team Header Section -->
+<section class="relative mb-section-gap">
+<div class="flex flex-col md:flex-row gap-8 items-end">
+<div class="relative w-48 h-48 border-4 border-zinc-800 bg-surface-container-high group overflow-hidden">
+<img alt="Los Lobos Logo" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500" data-alt="minimalist aggressive geometric wolf head logo in red and black with sharp tactical lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF-_C1CrSb9gglIFVpZuogK5RooQsMyuRRaMTG9AzRzv2cdBqGPrZgCX9Imr4TGfoVJ6i8WRwHLVR9sZlJX47VzAGlQvzZLfaYZgh4G4uBqMpKNF6Izbp-2Yjup7g-Fh0M2TPyLGILi7VLRxVypjUUJUsUdwzbS5BP1A3EObDMz737jBeanPOCgBTFuS7rwqfD8aV2bqUg-MWI-c20nj5nmDFiyLLNnWLIkxfQdRY_ya_HFSCVQ1BbQxftzpncsiu8YewK_Gh2IeI" style="">
+<div class="absolute bottom-0 left-0 bg-red-600 text-white text-[10px] px-2 font-bold font-['Space_Grotesk']" style="">LVL 42</div>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex flex-wrap items-center gap-4">
+<h2 class="font-h1-display text-h1-display uppercase text-white tracking-tighter" style="">LOS LOBOS</h2>
+<div class="flex gap-2">
+<span class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-3 py-1 flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: &quot;FILL&quot; 1;">verified</span>
+                                    OFICIAL
+                                </span>
+<span class="border border-secondary-container text-secondary-container font-label-caps text-label-caps px-3 py-1" style="">DIVISIÓN ORO</span>
+</div>
+</div>
+<p class="font-body-main text-on-surface-variant max-w-2xl leading-relaxed" style="">
+                            Elite competitive unit specializing in high-intensity tactical operations. Established in 2022, Los Lobos has consistently dominated the regional division with a focus on strategic flexibility and superior mechanical performance.
+                        </p>
+<div class="flex gap-6 border-t border-zinc-800 pt-4">
+<div class="flex items-center gap-2 text-zinc-500">
+<span class="material-symbols-outlined text-sm" data-icon="location_on" style="">location_on</span>
+<span class="font-body-data text-body-data" style="">MADRID, ES</span>
+</div>
+<div class="flex items-center gap-2 text-zinc-500">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today" style="">calendar_today</span>
+<span class="font-body-data text-body-data" style="">EST. MAR 2022</span>
+</div>
+<div class="flex items-center gap-2 text-zinc-500">
+<span class="material-symbols-outlined text-sm" data-icon="language" style="">language</span>
+<span class="font-body-data text-body-data" style="">WWW.LOSLOBOS.GG</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Key Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-12">
+<div class="bg-surface-container border border-zinc-800 p-card-padding flex items-center justify-between group hover:border-red-500 transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-zinc-500 mb-2" style="">WIN RATE GLOBAL</p>
+<p class="font-stats-number text-stats-number text-white group-hover:text-red-500 transition-colors" style="">68.4%</p>
+</div>
+<span class="material-symbols-outlined text-zinc-800 text-5xl" data-icon="analytics" style="">analytics</span>
+</div>
+<div class="bg-surface-container border border-zinc-800 p-card-padding flex items-center justify-between group hover:border-red-500 transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-zinc-500 mb-2" style="">PARTIDOS JUGADOS</p>
+<p class="font-stats-number text-stats-number text-white group-hover:text-red-500 transition-colors" style="">142</p>
+</div>
+<span class="material-symbols-outlined text-zinc-800 text-5xl" data-icon="history" style="">history</span>
+</div>
+<div class="bg-surface-container border border-zinc-800 p-card-padding flex items-center justify-between group hover:border-red-500 transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-zinc-500 mb-2" style="">RACHA ACTUAL</p>
+<p class="font-stats-number text-stats-number text-tertiary" style="">3W</p>
+</div>
+<span class="material-symbols-outlined text-zinc-800 text-5xl" data-icon="trending_up" style="">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Main Split Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left: Active Roster (8 cols) -->
+<div class="col-span-12 lg:col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-h3-title text-h3-title uppercase flex items-center gap-3" style="">
+<span class="w-1 h-6 bg-red-600"></span>ROSTER
+                        </h3>
+<button class="text-xs font-bold text-red-500 hover:underline tracking-widest uppercase" style="">VIEW ALL SUBSTITUTES</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Player Card: NightHawk -->
+<div class="bg-surface-container-low border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-red-500/5 to-transparent pointer-events-none"></div>
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 bg-zinc-900 border border-zinc-700 flex-shrink-0">
+<img alt="NightHawk Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a tactical shooter character wearing high-tech visors and combat gear in cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNNC3Eifp8z8fILwnBzGp6XQZB_DqUkAnCs_kFK_LH4Ov_Fe_aulujHAGBu8k4uBKMNloF6sSxHZzq09jIE0hH4pSkCB0axi2OCoOyMIuBtObo_6cRVvVp5FIhl1QyMOBvhG938wi-dIXchn2rEujK-b56lIPmD4_taWO4FgRgsaZsBgvBqgB3v6KWUh09Yc31dIxhqOcrVYW4eTZ35L-2i63shDN_jjGpETMpKaf70ynws1faJx1edeuK-MutxN8bsOkqWExwmrU" style="">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-[10px] text-zinc-500 mb-1" style="">CAPTAIN // DUELIST</p>
+<h4 class="font-h3-title text-xl text-white" style="">DullanGRAT</h4>
+</div>
+<span class="bg-red-500/10 text-red-500 text-[10px] font-bold px-2 py-0.5 border border-red-500/20" style="">PRO</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-zinc-800/50">
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">KDA RATIO</p>
+<p class="font-stats-number text-lg text-white" style="">1.42</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">AVG ACS</p>
+<p class="font-stats-number text-lg text-white" style="">284</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Card: Valkyrie -->
+<div class="bg-surface-container-low border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 bg-zinc-900 border border-zinc-700 flex-shrink-0">
+<img alt="Valkyrie Avatar" class="w-full h-full object-cover" data-alt="side profile of an elite cybernetic female operator with neon accents in a dark tactical environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-FjWURZTkz9UyeM514VnXro_zf6qe10qMYbqwMqraVX0cPLeGxtY0PxjqaLm61ssuTMSm4lwE7znrrLA7Zby-Uh6rqLNHrugGIG0Cf7c8mCrT62Quc_2Kub4g-16_hV9RGiuKhl7UXnYpgymRC0rVXMxPSKPRcOJNKTNL7aJk0xcd-Bd6EJZvh5G-uwcUYvDCvYMof7cuAEx4f1Oe0RvEUTsdRHLuVFIAlnHWf7_jVbyB8_VA3twbIuFYGtD942a87pXWFZp83Ko" style="">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-[10px] text-zinc-500 mb-1" style="">INITIATOR</p>
+<h4 class="font-h3-title text-xl text-white" style="">Camilo777</h4>
+</div>
+<span class="bg-tertiary-container/10 text-tertiary-fixed text-[10px] font-bold px-2 py-0.5 border border-tertiary-container/20" style="">MVP</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-zinc-800/50">
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">KDA RATIO</p>
+<p class="font-stats-number text-lg text-white" style="">1.18</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">AVG ACS</p>
+<p class="font-stats-number text-lg text-white" style="">242</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Card: Echo -->
+<div class="bg-surface-container-low border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 bg-zinc-900 border border-zinc-700 flex-shrink-0">
+<img alt="Echo Avatar" class="w-full h-full object-cover" data-alt="faceless mysterious operator in dark tactical tech-wear with subtle digital distortion effect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiJrpVirZ9-aW5qQOY-ljohNvWthbLqnMr8sTM1o-lrXnsdguYOex7yO3weJ4mpkwnc5b8kNbfw7A6RkkwF9dU8uA1FtKB2_3Y2c23EBf8oGlAkHm_dOCz_M2lNRRxr6RwEKnWoyC4KjZ5sxWVF94H7_r8FXLVpZnCl4Crw7rtMbIF-hATpb_mLltwYdgmMxtBOpzPkAxgo7fFzQpBbnz4SeoOtzCcQj4lanM803uKzXzGJr8bpwTiyMbkAXB0i-NFGuY2LnzAovg" style="">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-[10px] text-zinc-500 mb-1" style="">CONTROLLER</p>
+<h4 class="font-h3-title text-xl text-white" style="">Gabrx47</h4>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-zinc-800/50">
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">KDA RATIO</p>
+<p class="font-stats-number text-lg text-white" style="">0.94</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">AVG ACS</p>
+<p class="font-stats-number text-lg text-white" style="">198</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Card: IronWall -->
+<div class="bg-surface-container-low border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 bg-zinc-900 border border-zinc-700 flex-shrink-0">
+<img alt="IronWall Avatar" class="w-full h-full object-cover" data-alt="heavy armored tactical juggernaut character with matte black plating and red glowing sensors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClLFnCmdSxt4RjYRAp1Fe_PIOXHXFWRETIOhflk9KEFDVIcMEEaT7UG-7K4Ph2adMecW-wxfJrExJEHpZe0-LkSu5tpA1fBh5-t3HH4KVdXWffLWMp88Tld8ZBjUxN-v0ryUlKKbLRBGBbJMG_t5F7svNfS1E3NHIbWRdYbg-phcVdc0aS4xMKlw7XQxZ9Ze-GWYBq_rpRWf9MHD8-56k4nLhyO2ubgVhfkQvQLKsB515HFS20kWBQcCatpYeA6DdShSxZPFk8T3Q" style="">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-[10px] text-zinc-500 mb-1" style="">SENTINEL</p>
+<h4 class="font-h3-title text-xl text-white" style="">Sotowski</h4>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-zinc-800/50">
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">KDA RATIO</p>
+<p class="font-stats-number text-lg text-white" style="">1.02</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-zinc-600 uppercase" style="">AVG ACS</p>
+<p class="font-stats-number text-lg text-white" style="">215</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Recent History (4 cols) -->
+<div class="col-span-12 lg:col-span-4">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-h3-title text-h3-title uppercase flex items-center gap-3" style="">
+<span class="w-1 h-6 bg-red-600"></span>
+                            RECENT HISTORY
+                        </h3>
+</div>
+<div class="space-y-4">
+<!-- Match 1 -->
+<div class="bg-zinc-900/50 border border-zinc-800 p-4 hover:border-tertiary transition-colors">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-tertiary-container/20 text-tertiary-fixed text-[10px] font-black px-2 py-0.5" style="">VICTORIA</span>
+<span class="font-body-data text-xs text-zinc-500 uppercase tracking-widest" style="">MAP: BIND</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Titanes F.C." class="w-8 h-8 rounded-full border border-zinc-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEN9oOtsH9ANJbasOgotPojLkBapQDrhKIZk3gQEUVFQZ4ZbviC58mWs8Q_-g1k10Zz0jrUoy6KYpBDeybafAVC9zkZcbnhrrylZ8FGd8xNm27OeahewdJ5DyNxzhkhG9tW8dB9tFqcyHAoIM97J5P2w0zUWgSXFc42m6wcvTDIcqBGoJaSsWvZtiSVrYov8WD_9mk4iqjPySoJvgy5Lv0dHH4XxWIZLXsUB-gGLIk540AnoTYLL2x0FJJvyDhcfoPIDoAQyMqElU" style="">
+<span class="font-body-data font-bold text-white uppercase text-sm" style="">AgustiLinux</span>
+</div>
+<div class="text-right">
+<span class="font-stats-number text-2xl text-tertiary" style="">13 - 8</span>
+</div>
+</div>
+<div class="mt-3 text-[10px] text-zinc-600 font-bold uppercase tracking-widest" style="">COMPETITIVE QUEUE // 2H AGO</div>
+</div>
+<!-- Match 2 -->
+<div class="bg-zinc-900/50 border border-zinc-800 p-4 hover:border-red-500 transition-colors">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-error-container/20 text-error text-[10px] font-black px-2 py-0.5" style="">DERROTA</span>
+<span class="font-body-data text-xs text-zinc-500 uppercase tracking-widest" style="">MAP: ASCENT</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Cyber Ninjas" class="w-8 h-8 rounded-full border border-zinc-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Vx3ZLCVvN3m7MyDNpHrjkc85CO-N1TSRwtzWjYgcf4P4-oBW7ddau6F_AQJM8mcIEciw2emDHOc5LQiPbz9WDzblp8Xw00EB8nCeo5cXBW5DRsAPyo9a46OR5nvFQIiRe-Dnte8LANmPekmhX6A6zCCShaSexzsavvEttFMDL5QaGDA3o49vtQ2tHdMawAz1DJmQa3yc7ZzHiWHo5X7dEaczROdVKl7HNJ_UAD4co5KOGOViiFSoQX9bR-2h7i7mwjhdzi8tI6c" style="">
+<span class="font-body-data font-bold text-white uppercase text-sm" style="">Suba FC</span>
+</div>
+<div class="text-right">
+<span class="font-stats-number text-2xl text-error" style="">11 - 13</span>
+</div>
+</div>
+<div class="mt-3 text-[10px] text-zinc-600 font-bold uppercase tracking-widest" style="">SCRIM // 5H AGO</div>
+</div>
+<!-- Match 3 -->
+<div class="bg-zinc-900/50 border border-zinc-800 p-4 hover:border-tertiary transition-colors">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-tertiary-container/20 text-tertiary-fixed text-[10px] font-black px-2 py-0.5" style="">VICTORIA</span>
+<span class="font-body-data text-xs text-zinc-500 uppercase tracking-widest" style="">MAP: HAVEN</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Sentinels Uni" class="w-8 h-8 rounded-full border border-zinc-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDVwqWNeMfGOSG-FjbHIChDNPsAlERh_AOggCChqVt2xbQx5BoTu9VJiurMshuBBYjdkaT2WWxNtU54KoihCPJd70A_3T0rae8pPkHRmyRKKt5FNYMGC7zhP5PFhWI7cqkaEC-TKaDEUjtjDEl4yrdz-8mWPYRv2NBTqmZVx8E1Ld_fr8tleWODHaicm_qb4WZB5SAOyWLVfwMEkz9KcPvb_reyMMakOrsncwurcO0LGem408YPmTaDNpQscsDlijdxlvwOyUnrAo" style="">
+<span class="font-body-data font-bold text-white uppercase text-sm" style="">Los Ñeros</span>
+</div>
+<div class="text-right">
+<span class="font-stats-number text-2xl text-tertiary" style="">13 - 4</span>
+</div>
+</div>
+<div class="mt-3 text-[10px] text-zinc-600 font-bold uppercase tracking-widest" style="">REGIONAL DIV // YESTERDAY</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border border-zinc-800 font-label-caps text-label-caps text-zinc-500 hover:text-white hover:bg-zinc-900 transition-all uppercase tracking-[0.2em]" style="">
+                        ACCESS FULL MATCH ARCHIVE
+                    </button>
+</div>
+</div>
+<!-- Achievements / Trophies Section -->
+<section class="mt-section-gap border-t border-zinc-800 pt-10">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-red-500" data-icon="military_tech" style="">military_tech</span>
+<h3 class="font-h3-title text-h3-title uppercase" style="">TEAM ACHIVEMENTS</h3>
+</div>
+<div class="flex flex-wrap gap-gutter">
+<div class="bg-surface-container h-24 w-48 border border-zinc-800 flex flex-col items-center justify-center grayscale hover:grayscale-0 transition-all cursor-help" title="Regional Finals 2023 Winner">
+<span class="material-symbols-outlined text-3xl text-primary mb-1" data-icon="trophy" style="">trophy</span>
+<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest" style="">REGIONAL CHAMP '23</span>
+</div>
+<div class="bg-surface-container h-24 w-48 border border-zinc-800 flex flex-col items-center justify-center grayscale hover:grayscale-0 transition-all cursor-help" title="Most Disciplined Team 2023">
+<span class="material-symbols-outlined text-3xl text-secondary mb-1" data-icon="verified_user" style="">verified_user</span>
+<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest" style="">TACTICAL ELITE</span>
+</div>
+<div class="bg-surface-container h-24 w-48 border border-zinc-800 flex flex-col items-center justify-center grayscale hover:grayscale-0 transition-all cursor-help" title="100 Consecutive Wins Achievement">
+<span class="material-symbols-outlined text-3xl text-tertiary mb-1" data-icon="workspace_premium" style="">workspace_premium</span>
+<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest" style="">CENTURION CLUB</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Create Scrim (Contextually suppressed if needed, but here as a primary action for Team Leads) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all z-40 group" style="">
+<span class="material-symbols-outlined" data-icon="add" style="">add</span>
+<span class="absolute right-16 bg-zinc-950 text-white text-[10px] font-black px-3 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-zinc-800 tracking-widest" style="">INITIATE NEW SCRIM</span>
+</button>
+</body></html>

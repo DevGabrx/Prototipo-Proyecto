@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#050f19",
+                    "outline-variant": "#5b403f",
+                    "on-surface-variant": "#e4bdbc",
+                    "surface-container-highest": "#2c3641",
+                    "inverse-on-surface": "#27313c",
+                    "secondary-fixed-dim": "#00dce5",
+                    "surface-container-high": "#212b35",
+                    "surface-container-low": "#121c27",
+                    "on-tertiary-container": "#043200",
+                    "on-tertiary-fixed": "#022100",
+                    "error": "#ffb4ab",
+                    "on-surface": "#d9e3f2",
+                    "tertiary-fixed": "#79ff5b",
+                    "surface": "#0a141e",
+                    "primary-container": "#ff525d",
+                    "surface-variant": "#2c3641",
+                    "on-background": "#d9e3f2",
+                    "tertiary-fixed-dim": "#2ae500",
+                    "on-primary": "#680013",
+                    "surface-dim": "#0a141e",
+                    "on-secondary": "#003739",
+                    "tertiary-container": "#1da800",
+                    "surface-bright": "#303a45",
+                    "primary": "#ffb3b2",
+                    "primary-fixed-dim": "#ffb3b2",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#92001f",
+                    "error-container": "#93000a",
+                    "tertiary": "#2ae500",
+                    "on-secondary-container": "#006c71",
+                    "surface-container": "#17202b",
+                    "on-tertiary": "#053900",
+                    "secondary-container": "#00f4fe",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#bd0c2d",
+                    "secondary": "#e6feff",
+                    "on-primary-fixed": "#410008",
+                    "primary-fixed": "#ffdad9",
+                    "outline": "#ab8887",
+                    "background": "#0a141e",
+                    "on-tertiary-fixed-variant": "#095300",
+                    "on-secondary-fixed-variant": "#004f53",
+                    "inverse-surface": "#d9e3f2",
+                    "on-secondary-fixed": "#002021",
+                    "secondary-fixed": "#63f7ff",
+                    "surface-tint": "#ffb3b2",
+                    "on-primary-container": "#5b000f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "48px",
+                    "container-margin": "24px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "stats-number": ["Space Grotesk"],
+                    "label-caps": ["Space Grotesk"],
+                    "h3-title": ["Space Grotesk"],
+                    "body-main": ["Lexend"],
+                    "h2-headline": ["Space Grotesk"],
+                    "h1-display": ["Space Grotesk"],
+                    "body-data": ["Lexend"]
+            },
+            "fontSize": {
+                    "stats-number": ["32px", {"lineHeight": "1.0", "letterSpacing": "0em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "h3-title": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-main": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "h2-headline": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h1-display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stats-grid-gradient {
+            background: linear-gradient(135deg, rgba(255, 70, 85, 0.05) 0%, rgba(5, 15, 25, 0) 100%);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 70, 85, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-main selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-sm border-b border-zinc-800 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic text-[#FF4655] tracking-tighter">UNI-LEAGUE</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] uppercase tracking-widest font-bold" href="#">INICIO</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] uppercase tracking-widest font-bold" href="#">TORNEOS</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] uppercase tracking-widest font-bold" href="#">RANKINGS</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] uppercase tracking-widest font-bold" href="#">EQUIPOS</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">search</span>
+<input class="bg-zinc-900 border-none text-xs font-label-caps py-2 pl-10 pr-4 w-64 focus:ring-1 focus:ring-[#FF4655]" placeholder="BUSCAR JUGADOR..." type="text"/>
+</div>
+<button class="p-2 hover:bg-zinc-900/50 hover:text-[#FF4655] transition-all"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 hover:bg-zinc-900/50 hover:text-[#FF4655] transition-all"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<div class="w-10 h-10 bg-zinc-800 border border-[#FF4655]/30 flex items-center justify-center overflow-hidden">
+<img alt="Avatar del Estudiante" class="w-full h-full object-cover" data-alt="Close-up portrait of a young male gamer with subtle red neon lighting, tech-focused professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrQIPAuq7Z77Ez3P5qS8VKom8_fBjyXzg3gtU-Z6vcfvrmPgjnAl2rNinGmGOY7cJsZkcyhwpjBf3jxc5ZpeiqwpbUIlztRkqSIjhdSdSn_L04oBIWHjIxlcPVdMyaiI7YNzVgiI9RAj5e92AvcGxAok2wmk9YIxz2FUozMuAPSRabTY_Ox01qgtSMsTqFd-haZXcFWNUt8OfW6OynlCufOJQPx0ZfAAT4Aw66R5zScueqt_vGyN3o_mm1MTwGgsP5KDgXwlYnbFA"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="flex flex-col h-full fixed left-0 top-0 pt-24 pb-6 z-40 bg-zinc-950 border-r border-zinc-800 w-64">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 bg-[#FF4655]/10 border border-[#FF4655] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#FF4655] scale-125" data-icon="military_tech" data-weight="fill" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div>
+<h4 class="font-['Space_Grotesk'] text-xs font-bold tracking-tighter text-zinc-100">STUDENT_RECRUIT</h4>
+<p class="font-['Space_Grotesk'] text-[10px] font-bold tracking-widest text-[#FF4655]">RANGO: DIAMANTE III</p>
+</div>
+</div>
+</div>
+<nav class="flex-1">
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-4 border-l-4 border-transparent hover:border-zinc-700 hover:bg-zinc-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Space_Grotesk'] text-xs font-bold tracking-tighter uppercase">DASHBOARD</span>
+</a>
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-4 border-l-4 border-transparent hover:border-zinc-700 hover:bg-zinc-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="swords">swords</span>
+<span class="font-['Space_Grotesk'] text-xs font-bold tracking-tighter uppercase">MIS PARTIDAS</span>
+</a>
+<a class="bg-[#FF4655] text-black font-black flex items-center gap-3 px-6 py-4 border-l-4 border-white" href="#">
+<span class="material-symbols-outlined" data-icon="insights" data-weight="fill" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-['Space_Grotesk'] text-xs font-bold tracking-tighter uppercase">ESTADÍSTICAS</span>
+</a>
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-4 border-l-4 border-transparent hover:border-zinc-700 hover:bg-zinc-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-['Space_Grotesk'] text-xs font-bold tracking-tighter uppercase">CARRERA</span>
+</a>
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-4 border-l-4 border-transparent hover:border-zinc-700 hover:bg-zinc-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Space_Grotesk'] text-xs font-bold tracking-tighter uppercase">COMUNIDAD</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-zinc-900 border border-[#FF4655] text-[#FF4655] font-['Space_Grotesk'] text-xs font-black py-3 mb-6 hover:bg-[#FF4655] hover:text-black transition-all">BUSCAR PARTIDA</button>
+<div class="flex flex-col gap-2">
+<a class="text-zinc-500 hover:text-zinc-300 flex items-center gap-3 px-2 py-1" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-tighter">SOPORTE</span>
+</a>
+<a class="text-zinc-500 hover:text-[#FF4655] flex items-center gap-3 px-2 py-1" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold tracking-tighter">CERRAR SESIÓN</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 min-h-screen scanline">
+<div class="px-container-margin py-8">
+<!-- Hero Player Section -->
+<section class="relative mb-section-gap overflow-hidden border border-zinc-800 bg-surface-container-low group">
+<div class="absolute inset-0 z-0 opacity-20 transition-transform duration-700 group-hover:scale-105">
+<img alt="Gamer background" class="w-full h-full object-cover" data-alt="Cinematic background of a high-tech gaming arena with red and blue atmospheric lights and blurred equipment" src="https://holamifan.com/product/el-jefe-en-panales/"/>
+</div>
+<div class="relative z-10 p-10 flex flex-col md:flex-row items-center gap-8 backdrop-blur-sm bg-surface-container-low/80">
+<div class="relative">
+<div class="w-40 h-40 border-2 border-[#FF4655] p-1">
+<img alt="Matias VOID R." class="w-full h-full object-cover" data-alt="Professional eSports player portrait, serious expression, dramatic red lighting on face, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDueBLbHLDkd9fUVDrCmYWI5Xyfj55FtEsgl_fouymMVPcUFN6XPIRdBX_7I0kNUDranpetPjn90BTBfhh7BUX9e8noxGQGU7IUioP5KFc7qUcwF_Cj-txB7tH6r5Q8G_bYnUSwycO7JEjPuoF1pX5LCjV8hosPRIGUz161TdSgphkmxXrUamPJDrCCY6WHSh9nELMAp8DSbzTvECrNRQaTkuoDWI4ITWT1HpTvuzpx7_LjbG5QM7xjuWK9MG2u8nMjtJh0Ce8-umc"/>
+</div>
+<div class="absolute -bottom-3 -right-3 bg-[#FF4655] text-black px-3 py-1 font-['Space_Grotesk'] font-black text-sm italic">
+                            PRO
+                        </div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-end gap-2 md:gap-4 mb-2">
+<h1 class="font-h1-display text-h2-headline leading-none text-white">CAMILIN MARROQUIN777 <span class="text-[#FF4655]">"VOID"</span> R.</h1>
+<span class="bg-zinc-800 px-3 py-1 text-xs font-label-caps border border-zinc-700 text-zinc-400">UID: 8274-91-V</span>
+</div>
+<div class="flex flex-wrap justify-center md:justify-start gap-4 mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FF4655] text-lg">school</span>
+<span class="font-body-data text-on-surface-variant">Tecnologia en Desarrollo de Software, 4to Semestre</span>
+</div>
+<div class="flex items-center gap-2 border-l border-zinc-700 pl-4">
+<span class="material-symbols-outlined text-[#FF4655] text-lg">verified</span>
+<span class="font-body-data text-on-surface-variant">Nexus Esports (Primera)</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-[#FF4655] text-black font-['Space_Grotesk'] font-bold px-8 py-2 text-sm uppercase skew-x-[-12deg] hover:bg-white hover:text-black transition-all">RETO DIRECTO</button>
+<button class="border border-zinc-700 bg-zinc-900/50 text-white font-['Space_Grotesk'] font-bold px-8 py-2 text-sm uppercase skew-x-[-12deg] hover:bg-zinc-800 transition-all">VER PARTIDAS</button>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center p-6 bg-zinc-950/80 border border-[#FF4655]/20 skew-x-[-4deg]">
+<span class="font-label-caps text-[10px] text-zinc-500 mb-1 tracking-widest">RANGO ACTUAL</span>
+<div class="flex items-center gap-3">
+<div class="w-16 h-16 relative">
+<span class="material-symbols-outlined text-[#FF4655] text-6xl" data-icon="diamond" data-weight="fill" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<div>
+<p class="font-h3-title text-white">DIAMANTE 2</p>
+<p class="font-label-caps text-[#FF4655]">TOP 2.4% GLOBAL</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Stats Card -->
+<div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<div class="stats-grid-gradient border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">trending_up</span>
+</div>
+<p class="font-label-caps text-zinc-500 mb-4 uppercase">Win Rate</p>
+<p class="font-stats-number text-[#FF4655]">64.2<span class="text-lg ml-1 opacity-60">%</span></p>
+<div class="w-full bg-zinc-800 h-1 mt-4">
+<div class="bg-[#FF4655] h-full" style="width: 64.2%"></div>
+</div>
+<p class="font-body-data text-zinc-400 mt-2 text-xs">92 Victorias / 51 Derrotas</p>
+</div>
+<div class="stats-grid-gradient border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">target</span>
+</div>
+<p class="font-label-caps text-zinc-500 mb-4 uppercase">K/D Ratio</p>
+<p class="font-stats-number text-white">1.15</p>
+<p class="font-body-data text-tertiary mt-2 text-xs">+0.08 vs promedio regional</p>
+</div>
+<div class="stats-grid-gradient border border-zinc-800 p-card-padding relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">bolt</span>
+</div>
+<p class="font-label-caps text-zinc-500 mb-4 uppercase">Promedio ACS</p>
+<p class="font-stats-number text-white">248</p>
+<p class="font-body-data text-zinc-400 mt-2 text-xs">Puntuación Combativa Media</p>
+</div>
+<!-- Career Progress Chart (Simulated) -->
+<div class="sm:col-span-3 stats-grid-gradient border border-zinc-800 p-card-padding">
+<div class="flex justify-between items-center mb-6">
+<p class="font-label-caps text-zinc-300 uppercase">Progresión de Clasificación</p>
+<span class="text-[10px] font-label-caps text-zinc-500">ÚLTIMOS 30 DÍAS</span>
+</div>
+<div class="h-32 flex items-end justify-between gap-1">
+<div class="flex-1 bg-zinc-800 h-[40%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-zinc-800 h-[45%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-zinc-800 h-[55%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-zinc-800 h-[50%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-[#FF4655] h-[65%] shadow-[0_0_15px_rgba(255,70,85,0.3)]"></div>
+<div class="flex-1 bg-zinc-800 h-[60%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-zinc-800 h-[70%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-zinc-800 h-[75%] hover:bg-[#FF4655]/40 transition-colors"></div>
+<div class="flex-1 bg-[#FF4655] h-[85%] shadow-[0_0_15px_rgba(255,70,85,0.3)]"></div>
+<div class="flex-1 bg-[#FF4655] h-[90%] shadow-[0_0_15px_rgba(255,70,85,0.3)]"></div>
+</div>
+</div>
+</div>
+<!-- Academic Info Card -->
+<div class="md:col-span-4 bg-zinc-950 border border-zinc-800 p-card-padding">
+<h3 class="font-h3-title text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FF4655]">school</span>
+                        DATOS ACADÉMICOS
+                    </h3>
+<div class="space-y-6">
+<div>
+<p class="font-label-caps text-zinc-500 mb-1 uppercase">Carrera</p>
+<p class="font-body-main text-white font-bold">Tecnologia en desarrollo de software</p>
+</div>
+<div class="flex justify-between border-t border-zinc-900 pt-4">
+<div>
+<p class="font-label-caps text-zinc-500 mb-1 uppercase">Semestre</p>
+<p class="font-body-main text-white font-bold">4to Semestre</p>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-zinc-500 mb-1 uppercase">Promedio</p>
+<p class="font-body-main text-[#FF4655] font-bold">4.2 / 5.0</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-zinc-800 p-4">
+<p class="font-label-caps text-zinc-400 mb-3 text-[10px]">ESTADO DE BECA DEPORTIVA</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-xs font-bold text-white uppercase">Activa</span>
+</div>
+<span class="text-[10px] font-label-caps text-tertiary">25% DESCUENTO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Current Team Section -->
+<div class="md:col-span-12 mt-4">
+<div class="bg-surface-container-low border border-zinc-800 overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-4">
+<div class="p-card-padding lg:col-span-1 bg-[#FF4655]/5 border-r border-zinc-800 flex flex-col items-center justify-center text-center">
+<div class="w-24 h-24 bg-zinc-950 border-2 border-zinc-800 flex items-center justify-center p-4 mb-4">
+<img alt="Nexus Esports Logo" class="w-full h-full object-contain filter grayscale invert brightness-200" data-alt="Stylized geometric eSports team logo with sharp edges and tech aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg8l1MDJ2OFLmIm4RW5oUvxAtH-SJ-fkpG_WsI2NwKFH3D4zWm1bhGWubGWSCe4NkKJ55O0Ni7qJA2Bs5Hm1jsJWwUxOw7aO3dFuoDF_N_cYdrzusQu9XkjfW6ITSz-3kXVQh6NAhGkrgQSDl7cF7xAoKoGUoEgQHMTruELcar4pKfPFkmoA_L2OXt7LB7eW3PjBz9K7a64NhsO4oomvmBzmQREmT7wkOwdI7tXJYOoJrk99pLHLA-bn1h7ycbS5oTca2X_UZ1pQs"/>
+</div>
+<h4 class="font-h3-title text-white leading-tight">NEXUS ESPORTS</h4>
+<span class="text-[10px] font-label-caps text-[#FF4655] tracking-[0.3em]">DIVISIÓN PRIMERA</span>
+</div>
+<div class="p-card-padding lg:col-span-3">
+<div class="flex justify-between items-center mb-6">
+<h5 class="font-label-caps text-zinc-300">ROSTER ACTUAL</h5>
+<a class="text-[10px] font-label-caps text-[#FF4655] hover:underline transition-all" href="#">VER PERFIL DE EQUIPO</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+<!-- Roster Member -->
+<div class="flex flex-col items-center gap-2 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all cursor-pointer">
+<div class="w-12 h-12 bg-zinc-800 overflow-hidden border border-zinc-700">
+<img alt="Player" class="w-full h-full object-cover" data-alt="Portrait of a young male gamer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWVRLMbvFUvuAJUiWrQzJhinuxegcu7oYxfLk6nrpukCSUA6Z2J-bVDVLRU-dukKQdea96sPYmaV-OgXTzCtWGw-HjgmM0iBWmpYBcp3DnG0CBcR7_B6DIErTpJSxpJbg_T3E-pAwRvH-68Rm8U7m1kolqr7q4-m1qU3gk5BuyBYGnSQjivhcFAaGHx26WM7xqJMtnSWJzdInI9xATMb0eJIdujTC6zTCktiN73bfcZbnksXi67iNq6HNrphIxROQue6NMCRQtP-w"/>
+</div>
+<span class="text-[10px] font-bold font-['Space_Grotesk'] text-zinc-400">PHANTOM</span>
+</div>
+<!-- Active Player (Self) -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 bg-zinc-950 overflow-hidden border-2 border-[#FF4655]">
+<img alt="Player" class="w-full h-full object-cover" data-alt="Portrait of VOID" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXGzK3d5svqRnZEQ_FBGF2VzhdBxaLgedrKT4v9RfQAtRvfSNZBJ8fEWrgrks0fNthWWJMlohuKX-MOAEvaCG7pbOxgL3d3-HkdpcvTrJp5PvBraKbs5w0-tJ4y_7Jj-eoBz8qY9a15N-A0WsYMYDiwkO7FFWDZTMnr2OammBprbPRLn7_UZcUC7UwUkqkAMGY1gsQ7Ut3roP7L_y11Dy8vhzBRWNfNyAKCG4SY3j8ipvfc18Y42bYHzL7ihwZ1xGdQCoycuy88cA"/>
+</div>
+<span class="text-[10px] font-black font-['Space_Grotesk'] text-[#FF4655]">VOID</span>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all cursor-pointer">
+<div class="w-12 h-12 bg-zinc-800 overflow-hidden border border-zinc-700">
+<img alt="Player" class="w-full h-full object-cover" data-alt="Portrait of female gamer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCia78HH3xQ1lzqT0qE-r6AwJg6nH7BIUUly-XM-vFqJ4QEp3W4TsSSz3bv3BlGl6i0f5yntV1IPTb4d_p5C0iiqwjM3nfauXw_s0Tv2j7vRWsCQp35npdynX7cH6G4X7yTZqdMjmkSHVtiEbpnqfpAKgH-IuxQSCIkSVHX1xwz77z9IuTdVQ4VMbqjbFrdTseXqKkuBwfkmnFovXxuFsautbjnF8upya4qtyPj6E9pz4Pu7wgS4mnKZJg0jSwUSksiFydRL_JSxm4"/>
+</div>
+<span class="text-[10px] font-bold font-['Space_Grotesk'] text-zinc-400">NEON_VAL</span>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all cursor-pointer">
+<div class="w-12 h-12 bg-zinc-800 overflow-hidden border border-zinc-700">
+<img alt="Player" class="w-full h-full object-cover" data-alt="Portrait of young male gamer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA53PRV8-TEDmrIrub8_JCN-qfcdg_5lvdgLnxlHv_wTROvafBSGdfsuDLs1dymI6Rz-wg0VRS_mp1iKnGQi3vEMH8FNfvs8al0pldgsoZHJkU-OhMDWvJLNJKNp3dscwcVPerHSz_pqt5dPD6rPUQkuN4VTRLI1Ppor7hPa6yDNgr1lsvqGnv6vSTQj3W6byMXUAgsmfK4xJC54R9JJdMVUne_JDWP9EKzwxMtcAfq2ulzyGg5EWtHyMnFfDYCVrIlkrYs686H198"/>
+</div>
+<span class="text-[10px] font-bold font-['Space_Grotesk'] text-zinc-400">SPIKE</span>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all cursor-pointer">
+<div class="w-12 h-12 bg-zinc-800 overflow-hidden border border-zinc-700">
+<img alt="Player" class="w-full h-full object-cover" data-alt="Portrait of female gamer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMliU17NcqGFhzPV6aCrp1QbGL-Sa3hHxJ61DVqbLmy56Zw5-yHdnygxbx-aE6KEAYQ2zGfKVrCY7_9RpGyU3ODB7bdsgVLIY2nApxHcvKDfY2gVOe5AC077QkB_N7RS-NrYK_QIJx1mvRiHRwK-x1P7obPSZCi-KRSZcO9jTHvpzgccClOuZCUSRXhwhh6OEEe4_BA7wYxpFgV8-3u-mgd56HU6R_k6TXAX5QdLHf8zwVYjSdPQGTkZc5iWJX21IlMw1-i-6Iuw8"/>
+</div>
+<span class="text-[10px] font-bold font-['Space_Grotesk'] text-zinc-400">REINA_7</span>
+</div>
+</div>
+<div class="mt-8 flex gap-8 items-center border-t border-zinc-900 pt-6">
+<div>
+<p class="font-label-caps text-zinc-500 text-[10px] mb-1">POSICIÓN LIGA</p>
+<p class="font-h3-title text-white">#04</p>
+</div>
+<div>
+<p class="font-label-caps text-zinc-500 text-[10px] mb-1">PROX. PARTIDA</p>
+<p class="font-body-main text-tertiary font-bold">VS TITANS (MAÑANA 19:00)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- UI Overlay Elements (Minimalistic tactical details) -->
+<div class="fixed bottom-6 right-6 z-50 flex gap-4">
+<div class="bg-zinc-950 border border-zinc-800 px-4 py-2 flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[8px] font-label-caps text-zinc-500">SERVER STATUS</span>
+<span class="text-[10px] font-bold text-tertiary">ONLINE - 24ms</span>
+</div>
+<div class="w-1 h-8 bg-zinc-800 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-tertiary h-2/3"></div>
+</div>
+</div>
+</div>
+</body></html>
